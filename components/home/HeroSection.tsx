@@ -29,7 +29,7 @@ export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
   const current = slides[activeIndex] ?? slides[0];
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10">
+    <section className="relative flex min-h-132 flex-col justify-end overflow-hidden border-b border-white/10 lg:min-h-160">
       {/* Rotating backdrop images */}
       <div className="pointer-events-none absolute inset-0">
         {slides.map((movie, idx) => {
@@ -45,19 +45,19 @@ export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
               fill
               priority={idx === 0}
               className={`object-cover object-center transition-opacity duration-700 ease-in-out ${
-                isActive ? "opacity-45" : "opacity-0"
+                isActive ? "opacity-55" : "opacity-0"
               }`}
             />
           );
         })}
       </div>
 
-      {/* Gradient scrims for contrast */}
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/70 to-neutral-950/30" />
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/60 to-transparent" />
+      {/* apply gradient over the img bg for readability of txt */}
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-neutral-950/90 via-neutral-950/25 to-transparent" />
 
-      {/* Foreground hero content */}
-      <div className="relative mx-auto flex min-h-32.5 max-w-6xl flex-col justify-end px-6 py-14">
+      {/* Foreground hero content anchored to bottom-left */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-8 sm:px-6 sm:pb-10">
         <div className="max-w-2xl space-y-4">
           <Badge
             variant="secondary"

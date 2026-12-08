@@ -8,41 +8,62 @@ interface NavbarProps {
 
 const Navbar = ({ isLoggedIn }: NavbarProps) => {
   return (
-    <div className="flex items-center justify-end gap-6 bg-zinc-900 px-6 py-4">
-      <nav className="flex items-center gap-5 text-sm text-white">
-        <Link href="/" className="transition hover:text-zinc-300">
-          Home
-        </Link>
-        <Link href="/browse" className="transition hover:text-zinc-300">
-          Browse
-        </Link>
-
-        {isLoggedIn ? (
-          <Link
-            href="/watchlist"
-            className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-blue-500"
-          >
-            Watchlist
-          </Link>
-        ) : (
-          <Link href="/watchlist" className="transition hover:text-zinc-300">
-            Watchlist
-          </Link>
-        )}
-      </nav>
-
-      {isLoggedIn ? (
-        <SignOutButton />
-      ) : (
+    <header className="fixed inset-x-0 top-0 z-50 w-full bg-linear-to-b from-zinc-950 via-zinc-950/80 to-transparent">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
-          href="/login"
-          style={{ backgroundColor: "#2563eb", color: "#ffffff" }}
-          className="cursor-pointer rounded-lg !bg-blue-600 px-3.5 py-2 text-sm font-semibold !text-white transition hover:!bg-blue-500"
+          href="/"
+          className="shrink-0 whitespace-nowrap text-lg font-bold tracking-tight text-white drop-shadow-sm transition hover:text-zinc-200"
         >
-          Sign In
+          cinDex
         </Link>
-      )}
-    </div>
+
+        <div className="flex items-center gap-4 sm:gap-6">
+          <nav className="flex items-center gap-4 text-sm text-white drop-shadow-sm sm:gap-5">
+            <Link
+              href="/"
+              className="whitespace-nowrap transition hover:text-zinc-300"
+            >
+              Home
+            </Link>
+            <Link
+              href="/browse"
+              className="whitespace-nowrap transition hover:text-zinc-300"
+            >
+              Browse
+            </Link>
+
+            {isLoggedIn ? (
+              <Link
+                href="/watchlist"
+                className="shrink-0 whitespace-nowrap rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-blue-500"
+              >
+                Watchlist
+              </Link>
+            ) : (
+              <Link
+                href="/watchlist"
+                className="whitespace-nowrap transition hover:text-zinc-300"
+              >
+                Watchlist
+              </Link>
+            )}
+          </nav>
+
+          {isLoggedIn ? (
+            <div className="shrink-0">
+              <SignOutButton />
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="shrink-0 cursor-pointer whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
+            >
+              Sign In
+            </Link>
+          )}
+        </div>
+      </div>
+    </header>
   );
 };
 
