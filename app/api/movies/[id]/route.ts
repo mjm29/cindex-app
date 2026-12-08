@@ -13,7 +13,10 @@ export async function GET(
   const token = process.env.TMDB_READ_ACCESS_TOKEN;
   const apiKey = process.env.TMDB_API_KEY;
   const url = new URL(`https://api.themoviedb.org/3/movie/${id}`);
-  url.searchParams.set("append_to_response", "videos,credits");
+  url.searchParams.set(
+    "append_to_response",
+    "videos,credits,release_dates,watch/providers",
+  );
   url.searchParams.set("language", "en-US");
 
   if (!token && apiKey) {

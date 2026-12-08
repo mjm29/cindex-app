@@ -12,7 +12,10 @@ export function SignOutButton() {
     setSigningOut(true);
     const supabase = createClient();
     try {
-      await supabase.auth.signOut();
+      await Promise.allSettled([
+        supabase.auth.signOut(),
+        fetch("/api/auth/local-test", { method: "DELETE" }),
+      ]);
       router.push("/");
       router.refresh();
     } finally {

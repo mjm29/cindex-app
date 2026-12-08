@@ -87,12 +87,37 @@ export type AuthFormValues = z.infer<typeof authSchema>;
 
 interface AuthFormProps {
   redirectTo?: string;
+  enableLocalTestAuth?: boolean;
 }
 
-export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
+export function AuthForm({
+  redirectTo = "/",
+  enableLocalTestAuth = false,
+}: AuthFormProps) {
   const router = useRouter();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
+  const [localLoading, setLocalLoading] = useState(false);
+
+  const handleLocalTestSignIn = async () => {
+    setErrorMsg(null);
+    setInfoMsg(null);
+    setLocalLoading(true);
+    try {
+      const res = await fetch("/api/auth/local-test", { method: "POST" });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setErrorMsg(data.error || "Could not sign in with local test account.");
+        return;
+      }
+      router.push(redirectTo);
+      router.refresh();
+    } catch {
+      setErrorMsg("Network error signing into local test account.");
+    } finally {
+      setLocalLoading(false);
+    }
+  };
 
   const {
     register,
@@ -435,7 +460,7 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
 
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || localLoading}
             className="w-full cursor-pointer rounded-full bg-blue-600 font-semibold text-white hover:bg-blue-500"
           >
             {isSubmitting
@@ -446,6 +471,26 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
                 ? "Sign In"
                 : "Create Account"}
           </Button>
+
+          {enableLocalTestAuth && (
+            <div className="space-y-2 border-t border-white/10 pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={isSubmitting || localLoading}
+                onClick={handleLocalTestSignIn}
+                className="w-full cursor-pointer rounded-full border-emerald-500/40 bg-emerald-500/10 font-semibold text-emerald-300 hover:bg-emerald-500/20 hover:text-emerald-200"
+              >
+                {localLoading
+                  ? "Signing in..."
+                  : "Sign In as Local Test Account"}
+              </Button>
+              <p className="text-center text-[11px] text-zinc-500">
+                Dev-only local session (local-test@cindex.dev) for testing
+                watchlist CRUD
+              </p>
+            </div>
+          )}
         </form>
       </CardContent>
     </Card>
