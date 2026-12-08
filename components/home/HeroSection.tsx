@@ -29,9 +29,9 @@ export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
   const current = slides[activeIndex] ?? slides[0];
 
   return (
-    <section className="relative flex min-h-132 flex-col justify-end overflow-hidden border-b border-white/10 lg:min-h-160">
-      {/* Rotating backdrop images */}
-      <div className="pointer-events-none absolute inset-0">
+    <section className="relative flex min-h-132 w-full flex-col justify-end overflow-hidden border-b border-white/10 lg:min-h-160">
+      {/*rotating backdrop images */}
+      <div className="pointer-events-none absolute inset-0 w-full">
         {slides.map((movie, idx) => {
           const url = getTmdbImageUrl(movie.backdrop_path, "original");
           if (!url) return null;
@@ -43,8 +43,9 @@ export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
               src={url}
               alt={movie.title}
               fill
+              sizes="100vw"
               priority={idx === 0}
-              className={`object-cover object-center transition-opacity duration-700 ease-in-out ${
+              className={`object-cover object-top transition-opacity duration-700 ease-in-out ${
                 isActive ? "opacity-55" : "opacity-0"
               }`}
             />
@@ -52,7 +53,7 @@ export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
         })}
       </div>
 
-      {/* apply gradient over the img bg for readability of txt */}
+      {/* Gradient overlays for readability over full-bleed backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/35 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-neutral-950/90 via-neutral-950/25 to-transparent" />
 
