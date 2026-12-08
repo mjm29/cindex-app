@@ -39,10 +39,6 @@ export default async function AdminPage() {
             Admin Access
           </p>
           <h1 className="text-3xl font-bold tracking-tight">Movies Catalog</h1>
-          <p className="text-sm text-zinc-400">
-            One movie per row—edit title or release year (PATCH) or remove a
-            title (DELETE).
-          </p>
         </div>
 
         {error ? (
