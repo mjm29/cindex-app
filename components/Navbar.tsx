@@ -4,9 +4,10 @@ import { SignOutButton } from "@/components/SignOutButton";
 
 interface NavbarProps {
   isLoggedIn: boolean;
+  isAdmin?: boolean;
 }
 
-const Navbar = ({ isLoggedIn }: NavbarProps) => {
+const Navbar = ({ isLoggedIn, isAdmin = false }: NavbarProps) => {
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full bg-linear-to-b from-zinc-950 via-zinc-950/80 to-transparent">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -19,6 +20,14 @@ const Navbar = ({ isLoggedIn }: NavbarProps) => {
 
         <div className="flex items-center gap-4 sm:gap-6">
           <nav className="flex items-center gap-4 text-sm text-white drop-shadow-sm sm:gap-5">
+            {isLoggedIn && isAdmin && (
+              <Link
+                href="/admin"
+                className="bg-emerald-700 rounded-lg p-2 transition hover:text-zinc-300"
+              >
+                Admin View
+              </Link>
+            )}
             <Link
               href="/"
               className="whitespace-nowrap transition hover:text-zinc-300"
