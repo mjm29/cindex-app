@@ -2,5 +2,5 @@
 // TODO: Support adding, editing, and marking this movie as watched for the signed-in user.
 
 export default function MovieDetailPage() {
-  return null;
+  return <main>Placeholder</main>;
 }

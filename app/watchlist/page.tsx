@@ -2,5 +2,5 @@
 // TODO: filter watchlist reads and edits by the logged-in user's ID. to the signed-in user's account.
 
 export default function WatchlistPage() {
-  return <div></div>;
+  return <main>Placeholder</main>;
 }

@@ -126,11 +126,10 @@ export default async function HomePage() {
                   Recommended for You
                 </span>
                 <h2 className="mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                  Picked for Your {genreLabels.join(", ")} Taste
+                  Recommended for Your Interests: {genreLabels.join(", ")}
                 </h2>
                 <p className="mt-1 text-xs text-neutral-400 sm:text-sm">
-                  Hover across the bento grid to expand rows and columns—click
-                  any movie to view details.
+                  Discover movies that fit your interests.
                 </p>
               </>
             ) : (

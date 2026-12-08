@@ -17,6 +17,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 
+const MIN_FAVORITE_GENRES = 2;
+const MAX_FAVORITE_GENRES = 4;
+
 const TMDB_GENRE_OPTIONS = [
   { id: 28, name: "Action" },
   { id: 12, name: "Adventure" },
@@ -41,7 +44,7 @@ const signInSchema = z.object({
   password: z.string().min(1, "Password is required."),
   displayName: z.string().optional(),
   confirmPassword: z.string().optional(),
-  favoriteGenres: z.array(z.number()).optional(),
+  favoriteGenres: z.array(z.number().int().positive()).optional(),
 });
 
 const signUpSchema = z
@@ -63,8 +66,15 @@ const signUpSchema = z
       .max(72, "Password must be 72 characters or fewer."),
     confirmPassword: z.string().min(1, "Please confirm your password."),
     favoriteGenres: z
-      .array(z.number())
-      .length(3, "Please select exactly 3 favorite genres."),
+      .array(z.number().int().positive())
+      .min(
+        MIN_FAVORITE_GENRES,
+        `Please select at least ${MIN_FAVORITE_GENRES} favorite genres.`,
+      )
+      .max(
+        MAX_FAVORITE_GENRES,
+        `Please select at most ${MAX_FAVORITE_GENRES} favorite genres.`,
+      ),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match.",
@@ -107,21 +117,31 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
   const selectedGenres = watch("favoriteGenres") ?? [];
 
   const toggleGenre = (genreId: number) => {
-    const current = selectedGenres;
-    if (current.includes(genreId)) {
-      setValue(
-        "favoriteGenres",
-        current.filter((id) => id !== genreId),
-        { shouldValidate: true },
-      );
+    const current = [...selectedGenres];
+    const index = current.indexOf(genreId);
+    let nextGenres: number[];
+
+    if (index !== -1) {
+      current.splice(index, 1);
+      nextGenres = current;
+    } else if (current.length >= MAX_FAVORITE_GENRES) {
+      console.log("[toggleGenre] Max genres reached:", current);
       return;
+    } else {
+      nextGenres = [...current, genreId];
     }
 
-    if (current.length >= 3) {
-      return;
-    }
-
-    setValue("favoriteGenres", [...current, genreId], { shouldValidate: true });
+    console.log(
+      "[toggleGenre] clicked genreId:",
+      genreId,
+      "-> nextGenres:",
+      nextGenres,
+    );
+    setValue("favoriteGenres", nextGenres, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    });
   };
 
   const switchMode = (nextMode: "signin" | "signup") => {
@@ -161,13 +181,21 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
       return;
     }
 
+    const genreIds: number[] = [...(values.favoriteGenres ?? [])];
+    console.log(
+      "[onSubmit] values.favoriteGenres:",
+      values.favoriteGenres,
+      "-> genreIds:",
+      genreIds,
+    );
+
     const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
       options: {
         data: {
           full_name: values.displayName,
-          favorite_genres: values.favoriteGenres,
+          favorite_genres: genreIds,
         },
         emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
           redirectTo,
@@ -180,16 +208,24 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
       return;
     }
 
-    if (data.user) {
-      await supabase.from("profiles").upsert(
+    if (data.user && data.session) {
+      console.log("[onSubmit] upserting profile favorite_genres:", genreIds);
+      const { error: profileError } = await supabase.from("profiles").upsert(
         {
           id: data.user.id,
           email: values.email,
           display_name: values.displayName,
-          favorite_genres: values.favoriteGenres,
+          favorite_genres: genreIds,
         },
         { onConflict: "id" },
       );
+
+      if (profileError) {
+        setErrorMsg(
+          `Account created, but saving profile failed: ${profileError.message}`,
+        );
+        return;
+      }
     }
 
     if (data.session) {
@@ -245,7 +281,7 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
           <CardDescription className="mt-1 text-xs text-zinc-400">
             {mode === "signin"
               ? "Sign in to view your watchlist and genre recommendations."
-              : "Pick 3 favorite genres so we can tailor your Recommended for You grid."}
+              : `Pick ${MIN_FAVORITE_GENRES} to ${MAX_FAVORITE_GENRES} favorite genres so we can tailor your Recommended for You grid.`}
           </CardDescription>
         </div>
       </CardHeader>
@@ -343,7 +379,7 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
                     Favorite Genres
                   </Label>
                   <span className="text-xs font-semibold text-amber-400">
-                    {selectedGenres.length}/3 selected
+                    {selectedGenres.length}/{MAX_FAVORITE_GENRES} selected
                   </span>
                 </div>
 
@@ -351,7 +387,8 @@ export function AuthForm({ redirectTo = "/" }: AuthFormProps) {
                   {TMDB_GENRE_OPTIONS.map((genre) => {
                     const isSelected = selectedGenres.includes(genre.id);
                     const isDisabled =
-                      !isSelected && selectedGenres.length >= 3;
+                      !isSelected &&
+                      selectedGenres.length >= MAX_FAVORITE_GENRES;
 
                     return (
                       <Button
