@@ -1,0 +1,138 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Bookmark, Compass, Sparkles, Star } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { getTmdbImageUrl, type TmdbMovie } from "@/lib/tmdb";
+
+interface HeroSectionProps {
+  movies: TmdbMovie[];
+  intervalMs?: number;
+}
+
+export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
+  const slides = movies.filter((m) => Boolean(m.backdrop_path));
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (slides.length <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, intervalMs);
+
+    return () => window.clearInterval(timer);
+  }, [slides.length, intervalMs]);
+
+  const current = slides[activeIndex] ?? slides[0];
+
+  return (
+    <section className="relative overflow-hidden border-b border-white/10">
+      {/* Rotating backdrop images */}
+      <div className="pointer-events-none absolute inset-0">
+        {slides.map((movie, idx) => {
+          const url = getTmdbImageUrl(movie.backdrop_path, "original");
+          if (!url) return null;
+          const isActive = idx === activeIndex;
+
+          return (
+            <Image
+              key={movie.id}
+              src={url}
+              alt={movie.title}
+              fill
+              priority={idx === 0}
+              className={`object-cover object-center transition-opacity duration-700 ease-in-out ${
+                isActive ? "opacity-45" : "opacity-0"
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      {/* Gradient scrims for contrast */}
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/70 to-neutral-950/30" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/60 to-transparent" />
+
+      {/* Foreground hero content */}
+      <div className="relative mx-auto flex min-h-32.5 max-w-6xl flex-col justify-end px-6 py-14">
+        <div className="max-w-2xl space-y-4">
+          <Badge
+            variant="secondary"
+            className="gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-neutral-200 backdrop-blur-md"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+            Your personal cinema index
+          </Badge>
+
+          <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            Discover films worth watching. Save what’s next.
+          </h1>
+
+          <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">
+            Browse real-time trending releases, filter by genre and rating, and
+            keep a synced watchlist in one clean space.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              href="/browse"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-neutral-200"
+            >
+              <Compass className="h-4 w-4" />
+              Browse Catalog
+            </Link>
+
+            <Link
+              href="/watchlist"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/15 hover:text-white"
+            >
+              <Bookmark className="h-4 w-4" />
+              My Watchlist
+            </Link>
+          </div>
+
+          {current && (
+            <div className="flex flex-wrap items-center gap-3 pt-4 text-xs text-neutral-400">
+              <span>
+                Featured backdrop:{" "}
+                <Link
+                  href={`/movie/${current.id}`}
+                  className="font-medium text-neutral-200 underline-offset-4 hover:underline"
+                >
+                  {current.title}
+                </Link>{" "}
+                ({current.release_date?.slice(0, 4) ?? "TBA"}) ·{" "}
+                <span className="inline-flex items-center gap-1 text-amber-400">
+                  <Star className="h-3 w-3 fill-amber-400" />
+                  {current.vote_average > 0
+                    ? current.vote_average.toFixed(1)
+                    : "NR"}
+                </span>
+              </span>
+
+              {slides.length > 1 && (
+                <div className="flex items-center gap-1.5">
+                  {slides.map((movie, idx) => (
+                    <button
+                      key={movie.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={`h-1.5 rounded-full transition-all ${
+                        idx === activeIndex
+                          ? "w-4 bg-white"
+                          : "w-1.5 bg-white/30 hover:bg-white/60"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
