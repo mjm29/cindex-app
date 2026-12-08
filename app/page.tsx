@@ -142,8 +142,7 @@ export default async function HomePage() {
                   Highest-Rated Releases of 2026
                 </h2>
                 <p className="mt-1 text-xs text-neutral-400 sm:text-sm">
-                  Hover across the bento grid to expand rows and columns—click
-                  any movie to view details.
+                  Discover critically acclaimed movies for this year.
                 </p>
               </>
             )}
