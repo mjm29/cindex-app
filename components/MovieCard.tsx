@@ -26,7 +26,7 @@ export function MovieCard({ movie, runtimeMinutes }: MovieCardProps) {
       href={`/movie/${movie.id}`}
       className="group block focus:outline-none"
     >
-      <Card className="relative aspect-2/3 w-full overflow-hidden rounded-2xl border-0 bg-neutral-900 p-0 shadow-md ring-0 transition-all duration-300 group-hover:shadow-xl">
+      <Card className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border-0 bg-neutral-900 p-0 shadow-md ring-0 transition-all duration-300 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-blue-500">
         {/* Full-bleed poster */}
         {posterUrl ? (
           <Image
@@ -43,7 +43,7 @@ export function MovieCard({ movie, runtimeMinutes }: MovieCardProps) {
         )}
 
         {/* Bottom gradient scrim for readable overlay text */}
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
         {/* Bottom-aligned title and metadata */}
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1 p-4">

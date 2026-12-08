@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
 import Navbar from "@/components/Navbar";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "cinDex",
-  description: "Movie discovery and watchlist web app",
+  description: "Discover films worth watching. Save what’s next.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const supabase = await createServerSupabaseClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased">
-        <Navbar isLoggedIn={false} />
+    <html lang="en">
+      <body className="bg-zinc-950 text-zinc-100 antialiased">
+        <Navbar isLoggedIn={Boolean(user)} />
         {children}
       </body>
     </html>
