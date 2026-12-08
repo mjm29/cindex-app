@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local test watchlist data
+.local-watchlist.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

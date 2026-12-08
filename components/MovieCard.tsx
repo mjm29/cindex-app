@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { trackMovieInterest } from "@/lib/interest-tracker";
 import { getTmdbImageUrl, type TmdbMovie } from "@/lib/tmdb";
 
 interface MovieCardProps {
@@ -24,6 +27,14 @@ export function MovieCard({ movie, runtimeMinutes }: MovieCardProps) {
   return (
     <Link
       href={`/movie/${movie.id}`}
+      onClick={() =>
+        trackMovieInterest({
+          movieId: movie.id,
+          title: movie.title,
+          genreIds: movie.genre_ids,
+          eventType: "card_click",
+        })
+      }
       className="group block focus:outline-none"
     >
       <Card className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border-0 bg-neutral-900 p-0 shadow-md ring-0 transition-all duration-300 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-blue-500">
