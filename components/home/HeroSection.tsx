@@ -1,3 +1,25 @@
+/**
+ * Author: Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description:
+ * Renders a hero banner at the top of the home page featuring rotating
+ * movie backdrop images, directional gradient on top of it for text readability,
+ * as well as navigation buttons to the browse section and
+ * watchlist section (redirects to login if not signed in).
+ *
+ * 1. Slide Filtering and State: Filters the incoming movies array to entries that
+ *    have a valid backdrop_path (a relative path string from tmdb api thats meant
+ *    for wide horizontal banners) and tracks the active slide in activeIndex.
+ * 2. Auto-Rotation Timer: When more than one image exists in the featured movies,
+ *    a useEffect interval advances activeIndex every 7 seconds and cleans up the
+ *    timer on unmount or dependency changes.
+ * 3. Layered Visuals and Controls: Stacks full-width backdrop images
+ *    with bottom-to-top and left-to-right gradient overlays,
+ *    anchoring the headline, browse/watchlist links, and clickable slide
+ *    indicator dots in the bottom-left content container.
+ *
+ */
 "use client";
 
 import { useEffect, useState } from "react";
@@ -53,11 +75,11 @@ export function HeroSection({ movies, intervalMs = 7000 }: HeroSectionProps) {
         })}
       </div>
 
-      {/* Gradient overlays for readability over full-bleed backdrop */}
+      {/* Gradient overlays for text readability over backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/35 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-neutral-950/90 via-neutral-950/25 to-transparent" />
 
-      {/* Foreground hero content anchored to bottom-left */}
+      {/* hero details anchored to bottom-left */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-28 pb-8 sm:px-6 sm:pb-10">
         <div className="max-w-2xl space-y-4">
           <Badge

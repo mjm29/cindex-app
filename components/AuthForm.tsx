@@ -1,3 +1,23 @@
+/**
+ * Authors: Alexandru Josu, Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description: Renders a form validated using zod resolver
+ * which allows a user to sign in or create an account, or sign in
+ * with test account. Admin accounts can only be created from supabase itself.
+ *
+ * 1. React Hook Form + Zod Resolver: Manages form state with useForm and
+ *    zodResolver(authSchema), switching between signInSchema and signUpSchema
+ *    via a discriminated union on mode (including password match and 2 to 4
+ *    favorite genre selection).
+ * 2. Supabase Auth and Profile Sync: Connects through createClient() to call
+ *    signInWithPassword for sign-in or signUp with user details and a
+ *    profiles upsert for favorite_genres when a session is active, or posts to
+ *    /api/auth/local-test for local test sign-in.
+ * 3. Mode Switching & Redirects: Toggles between sign-in and account creation
+ *    with switchMode and reset, displays validation or auth feedback, and
+ *    navigates to redirectTo with router.refresh() on success.
+ */
 "use client";
 
 import { useState } from "react";

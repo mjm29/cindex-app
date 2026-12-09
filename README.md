@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# cinDex
 
-## Getting Started
+A full-stack movie discovery and personalized watchlist web application built with Next.js, Tailwind CSS, shadcn/ui, Supabase, and the TMDB API.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Home Showcase:** Rotating full-bleed hero backdrop banner, interactive 3x3 GSAP Flip bento showcase, and a clickable top-5 trending movie deck.
+- **Catalog Browsing & Search:** Filter TMDB titles by genre, sort by popularity, rating, or release date, search by keyword, and paginate through results.
+- **Movie Details:** View trailers, US age certifications, release availability, US streaming/rental/purchase providers, cast and crew credits, and related recommendations.
+- **Watchlist & Personalization:** Save, edit, search, and remove watchlist items backed by Supabase, plus get tailored recommendations driven by favorite genres and browsing activity.
+- **Admin Movie Management:** Manage custom or supplemental movie entries directly in the app's Supabase catalog with search and inline CRUD operations.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework:** Next.js (App Router), React, TypeScript
+- **Styling & UI:** Tailwind CSS, shadcn/ui, Lucide Icons, GSAP (Flip)
+- **Backend & Auth:** Supabase (PostgreSQL, Auth, Row-Level Security)
+- **External Data:** The Movie Database (TMDB) REST API
+- **Validation:** React Hook Form + Zod
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Test Credentials
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Test User Account:** `jason@next.com` / Password: `jasonnext`
+- **Admin Test Account:** `htroy@sample.com` / Password: `trojan`

@@ -1,3 +1,23 @@
+/**
+ * Author: Alexandru Josu
+ * Date: last edited Dec. 8, 2026
+ * Description: Displays personalized or starter movie recommendations built
+ * from the user's browsing/click signals and saved watchlist, with quick-add
+ * support and interest profile controls.
+ *
+ * 1. Taste Profile and Recommendation Fetch: Reads the user interest profile via
+ *    getUserInterestProfile(), posts top genre scores and seed movies to
+ *    /api/recommendations in fetchRecommendations(), and re-runs in useEffect
+ *    when fetchRecommendations or watchlistItems.length changes.
+ * 2. Quick Watchlist Add and Signal Tracking: Sends POST /api/watchlist in
+ *    handleQuickAdd(), records a watchlist_add or card_click event with
+ *    trackMovieInterest(), notifies the parent via onAddedToWatchlist(), and
+ *    calls router.refresh().
+ * 3. Profile Reset and Grid Rendering: Clears stored interest activity via
+ *    clearUserInterestProfile() in handleResetInterests(), displays top genres
+ *    and seed titles in the summary card, and renders recommendation posters,
+ *    match reasons, and add/saved button states in a responsive grid.
+ */
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -280,7 +300,7 @@ export function WatchlistRecommendations({
                       eventType: "card_click",
                     })
                   }
-                  className="relative aspect-[2/3] w-full overflow-hidden bg-zinc-800"
+                  className="relative aspect-2/3 w-full overflow-hidden bg-zinc-800"
                 >
                   {posterUrl ? (
                     <img

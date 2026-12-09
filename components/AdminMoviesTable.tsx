@@ -1,3 +1,22 @@
+/**
+ * Author: Marc Millare
+ * Date: last edited Dec 8, 2026
+ *
+ * Description: Simple interface where admin can manage
+ * the app's own movie database (supabase). An admin can do
+ * simple CRUD operations in case the API does not have a certain
+ * movie listed.
+ *
+ * 1. Live Filtering & State: Initializes movies from initialMovies and filters
+ *    them in real time via filteredMovies based on searchQuery (matching title,
+ *    release year, or TMDB ID).
+ * 2. Creating & Editing Records: Submits new movies with POST /api/movies in
+ *    handleAddMovie, or edits a row inline and saves changes with PATCH /api/movies
+ *    in saveEdit, syncing local state and calling router.refresh().
+ * 3. Deleting Records: Removes a movie row via DELETE /api/movies?id=... in
+ *    handleDelete, updates the local list, and triggers router.refresh().
+ *
+ */
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
@@ -188,7 +207,7 @@ export function AdminMoviesTable({
         onSubmit={handleAddMovie}
         className="flex flex-wrap items-end gap-3 rounded-2xl border border-white/10 bg-zinc-900/70 p-4"
       >
-        <div className="min-w-[200px] flex-1 space-y-1">
+        <div className="min-w-50 flex-1 space-y-1">
           <label className="text-xs font-medium text-zinc-400">Title</label>
           <Input
             value={newTitle}
@@ -296,7 +315,7 @@ export function AdminMoviesTable({
                 return (
                   <TableRow
                     key={movie.id}
-                    className="border-white/5 hover:bg-white/[0.02]"
+                    className="border-white/5 hover:bg-white/0.02"
                   >
                     <TableCell className="px-4 py-3 font-medium text-white">
                       {isEditing ? (

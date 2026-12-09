@@ -1,3 +1,12 @@
+/**
+ * Author: Marc Millare
+ * Date: last edited Dec 8, 2026
+ *
+ * Description: Simple navbar which contains links to
+ * the home, browse, watchlist, sign in/out, pages. Also contains
+ * a link to admin view if logged in as admin.
+ *
+ */
 import React from "react";
 import Link from "next/link";
 import { SignOutButton } from "@/components/SignOutButton";

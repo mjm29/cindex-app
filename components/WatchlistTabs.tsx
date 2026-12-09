@@ -1,3 +1,20 @@
+/**
+ * Author: Alexandru Josu
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description:
+ * Renders a tab switcher on the watchlist page between the user's saved
+ * watchlist table and personalized movie recommendations, keeping both views
+ * synchronized with the current item list.
+ *
+ * 1. Tab and Item State: Initializes activeTab to "watchlist" and seeds items from
+ *    initialItems, displaying the live item count badge on the My Watchlist tab.
+ * 2. Cross-Tab Sync: Passes items and setItems into WatchlistTable while
+ *    providing handleAddedFromRecommendations to WatchlistRecommendations so
+ *    newly added movies appear immediately without duplicates.
+ * 3. View Switching: Renders WatchlistTable when activeTab is "watchlist" or
+ *    WatchlistRecommendations when activeTab is "recommendations".
+ */
 "use client";
 
 import { useState } from "react";

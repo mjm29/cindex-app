@@ -1,3 +1,22 @@
+/**
+ * Author: Marc Millare
+ * Date: Dec. 8, 2026
+ *
+ * Description:
+ * Server-rendered movie catalog page (/browse) supporting keyword search,
+ * genre filtering, sort selection, and paginated browsing over TMDB results.
+ *
+ * How It Works:
+ * 1. Query Parameter Parsing: Awaits searchParams to extract search query (q),
+ *    genre filter (genre), sort order (sort, defaulting to popularity.desc),
+ *    and page number.
+ * 2. Catalog and Genre Fetching: Loads available genres via getMovieGenres() alongside
+ *    either searchMovies(query, currentPage) in search mode or
+ *    discoverMovies({ page, genreId, sortBy }) in filter mode.
+ * 3. URL and Grid Rendering: Uses buildBrowseUrl() to generate filter, sort, and
+ *    pagination llinks while rendering matching titles as MovieCard items in a
+ *    grid layout.
+ */
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { MovieCard } from "@/components/MovieCard";
@@ -90,7 +109,7 @@ export default async function BrowsePage({ searchParams }: BrowsePageProps) {
           </form>
         </div>
 
-        {/* Genre Pills & Sort Links (hidden during text search since TMDB /search doesn't combine genre/sort) */}
+        {/* Genre Pills and Sort Links (hidden during text search since TMDB /search doesn't combine genre/sort) */}
         {query ? (
           <div className="flex items-center gap-3 text-xs text-neutral-400">
             <span>Search mode active.</span>

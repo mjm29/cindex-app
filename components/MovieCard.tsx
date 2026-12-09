@@ -1,3 +1,22 @@
+/**
+ * Author: Alexandru Josu, Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description: Renders a clickable movie card which
+ * leads user to the movie details page. (/movie/[id]/page)
+ *
+ * 1. Movie details and Poster Formatting: Builds the TMDB poster URL with
+ *    getTmdbImageUrl(movie.poster_path, "w500") (falling back to a placeholder
+ *    when unavailable) and formats releaseYear, optional runtimeMinutes, and
+ *    vote_average into metaParts.
+ * 2. Interest Tracking & Navigation: Wraps the card in a Next.js Link to
+ *    /movie/[id] and fires trackMovieInterest with eventType "card_click" and
+ *    the movie's genreIds on click.
+ * 3. Layered Card Presentation: Uses a 2:3 aspect-ratio shadcn Card with a
+ *    hover-zooming fill Image, a bottom gradient scrim for contrast, and
+ *    bottom-aligned title and details overlay text.
+ *
+ */
 "use client";
 
 import Image from "next/image";
@@ -37,8 +56,8 @@ export function MovieCard({ movie, runtimeMinutes }: MovieCardProps) {
       }
       className="group block focus:outline-none"
     >
-      <Card className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl border-0 bg-neutral-900 p-0 shadow-md ring-0 transition-all duration-300 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-blue-500">
-        {/* Full-bleed poster */}
+      <Card className="relative aspect-2/3 w-full overflow-hidden rounded-2xl border-0 bg-neutral-900 p-0 shadow-md ring-0 transition-all duration-300 group-hover:shadow-xl group-focus-visible:ring-2 group-focus-visible:ring-blue-500">
+        {/* image poster */}
         {posterUrl ? (
           <Image
             src={posterUrl}
@@ -54,9 +73,9 @@ export function MovieCard({ movie, runtimeMinutes }: MovieCardProps) {
         )}
 
         {/* Bottom gradient scrim for readable overlay text */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-transparent" />
 
-        {/* Bottom-aligned title and metadata */}
+        {/* Bottom-aligned title and details*/}
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1 p-4">
           <h3 className="line-clamp-2 text-base font-semibold leading-tight tracking-tight text-white">
             {movie.title}

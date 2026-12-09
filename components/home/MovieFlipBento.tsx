@@ -1,5 +1,29 @@
 "use client";
 
+/**
+ * Author: Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description:
+ * Renders an interactive 3x3 showcase grid of up to 9 movies. Hovering over
+ * any card expands its row and column while shrinking neighboring tracks,
+ * and clicking a card navigates to that movie's detail page (/movie/[id]).
+ *
+ * 1. Grid Mapping: Slices the incoming movie list to 9 items and assigns each
+ *    item a fixed (row, col) coordinate from 0-2 via GRID_POSITIONS.
+ * 2. Dynamic Grid Sizing: Tracks the active hovered cell in activeCoord (defaulting to
+ *    the center cell { row: 1, col: 1 }) and maps its row and column indices to
+ *    Tailwind arbitrary track classes (COL_TRACK_CLASSES and ROW_TRACK_CLASSES)
+ *    applied directly in className.
+ * 3. GSAP Flip Animation: Before updating activeCoord on card onMouseEnter or
+ *    container onMouseLeave, CaptureFlipState() snapshots all [data-bento-item]
+ *    bounding boxes with Flip.getState(). After React commits the new grid layout,
+ *    useLayoutEffect runs Flip.from() inside a gsap.context() so cards glide
+ *    and resize smoothly between positions without abrupt layout jumps.
+ *
+ * Source material: https://codepen.io/GreenSock/pen/raWxpXL
+ */
+
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +38,17 @@ interface MovieFlipBentoProps {
   movies: TmdbMovie[];
 }
 
-const TRACK_CLASSES = ["3fr_1fr_1fr", "1fr_3fr_1fr", "1fr_1fr_3fr"] as const;
+const COL_TRACK_CLASSES = [
+  "grid-cols-[3fr_1fr_1fr]",
+  "grid-cols-[1fr_3fr_1fr]",
+  "grid-cols-[1fr_1fr_3fr]",
+] as const;
+
+const ROW_TRACK_CLASSES = [
+  "grid-rows-[3fr_1fr_1fr]",
+  "grid-rows-[1fr_3fr_1fr]",
+  "grid-rows-[1fr_1fr_3fr]",
+] as const;
 
 const GRID_POSITIONS = [
   { row: 0, col: 0 },
@@ -67,8 +101,8 @@ export function MovieFlipBento({ movies }: MovieFlipBentoProps) {
 
   if (items.length === 0) return null;
 
-  const colTrack = TRACK_CLASSES[activeCoord.col] ?? TRACK_CLASSES[1];
-  const rowTrack = TRACK_CLASSES[activeCoord.row] ?? TRACK_CLASSES[1];
+  const colClass = COL_TRACK_CLASSES[activeCoord.col] ?? COL_TRACK_CLASSES[1];
+  const rowClass = ROW_TRACK_CLASSES[activeCoord.row] ?? ROW_TRACK_CLASSES[1];
 
   return (
     <div
@@ -79,11 +113,7 @@ export function MovieFlipBento({ movies }: MovieFlipBentoProps) {
           setActiveCoord({ row: 1, col: 1 });
         }
       }}
-      style={{
-        gridTemplateColumns: colTrack.replaceAll("_", " "),
-        gridTemplateRows: rowTrack.replaceAll("_", " "),
-      }}
-      className="mx-auto grid h-130 w-full max-w-5xl gap-3.5 sm:h-150"
+      className={`mx-auto grid h-130 w-full max-w-5xl gap-3.5 sm:h-150 ${colClass} ${rowClass}`}
     >
       {items.map((movie, idx) => {
         const coord = GRID_POSITIONS[idx] ?? { row: 1, col: 1 };

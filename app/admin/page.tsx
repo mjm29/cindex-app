@@ -1,3 +1,12 @@
+/**
+ * Author: Marc Millare
+ * Date: last edited: Dec. 8, 2026
+ *
+ * Description: This is a page that only admin access accounts can view.
+ * It allows the user to manage the application's own list of movies
+ * that lives in supabase. The user can add, edit, delete from the table.
+ *
+ */
 import { redirect } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { AdminMoviesTable } from "@/components/AdminMoviesTable";

@@ -1,3 +1,13 @@
+/**
+ * Author: Marc Millare
+ * Date: Dec. 8, 2026
+ *
+ * Description:
+ * Provides typed interfaces and helper functions for querying The Movie
+ * Database (TMDB) REST API and building image URLs from relative
+ * path strings.
+ *
+ */
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 const TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p";
 

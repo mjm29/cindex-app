@@ -1,3 +1,19 @@
+/**
+ * Author: Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description: This page renders the main landing page for the user
+ * when they first visit the web app. It combines 3 components to display
+ * the 3 sections.
+ *
+ * 1. Hero Section: uses the HeroSection component.
+ * 2. Top Rated / Recommended Section: This section displays top rated movies
+ *    if browsing as guest, but turns into a recommended section on login
+ *    depending on selected favorite genres on account creation. Uses MovieFlipBento.tsx
+ *    component to render a 3x3 dynamic sized grid.
+ * 3. Trending Section: This section displays the 5 trending movies from the external API
+ *    and uses MovieFlipStack.tsx to render those movie cards in a stack.
+ */
 import Link from "next/link";
 import { Award, Compass, Sparkles } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";

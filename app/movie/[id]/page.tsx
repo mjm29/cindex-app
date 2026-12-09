@@ -1,3 +1,26 @@
+/**
+ * Authors: Alexandru Josu, Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description: Movie detail page (/movie/[id]) that fetches comprehensive
+ * details from TMDB, checks the current user's watchlist status, and displays
+ * hero artwork, release availability, streaming/rental/purchase providers,
+ * trailer playback, cast/crew credits, and related recommendations.
+ *
+ * 1. TMDB Detail Fetching: Validates the route id parameter and queries
+ *    /3/movie/{id} in fetchMovieDetail() with append_to_response for videos,
+ *    credits, recommendations, release_dates, and watch/providers (triggering
+ *    notFound() on missing or invalid IDs).
+ * 2. Auth and Watchlist State Check: Resolves the active Supabase user (or local
+ *    test user fallback) and checks the watchlists table or local store to pass
+ *    isLoggedIn and initialSaved into WatchlistButton, while mounting
+ *    MovieInterestTracker to record a movie_view signal. If user is not logged in,
+ *    they are sent to the login page.
+ * 3. Data Shaping and Section Rendering: Extracts the primary YouTube trailer,
+ *    US certification, theatrical/digital release window, deduplicated US watch
+ *    providers, top cast/crew, and up to 5 related titles, rendering them across
+ *    the hero banner, overview/provider panels, trailer embed(iframe), and MovieCard grid.
+ */
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -362,8 +385,8 @@ export default async function MovieDetailPage({
             className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-35"
           />
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/75 to-zinc-950/50" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-zinc-950/90 via-zinc-950/40 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-zinc-950 via-zinc-950/75 to-zinc-950/50" />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-zinc-950/90 via-zinc-950/40 to-transparent" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 pt-24 pb-12 sm:px-6">
           <Link
@@ -382,7 +405,7 @@ export default async function MovieDetailPage({
                 className="w-48 rounded-2xl border border-white/15 shadow-2xl md:w-full"
               />
             ) : (
-              <div className="flex aspect-[2/3] w-48 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900 text-xs text-zinc-500 md:w-full">
+              <div className="flex aspect-2/3 w-48 items-center justify-center rounded-2xl border border-white/10 bg-zinc-900 text-xs text-zinc-500 md:w-full">
                 No Poster
               </div>
             )}

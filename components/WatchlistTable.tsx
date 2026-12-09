@@ -1,3 +1,24 @@
+/**
+ * Author: Alexandru Josu
+ * Date: Dec. 8, 2026
+ *
+ * Description:
+ * Renders an interactive watchlist management table with live search filtering,
+ * a quick-add form for custom or TMDB movies, inline row editing, and item
+ * deletion backed by the watchlist API.
+ *
+ * 1. Controlled and Filtered State: Supports both controlled (items and
+ *    onItemsChange) and uncontrolled (initialItems) item lists, filtering rows
+ *    in real time via filteredItems against searchQuery (matching title, release
+ *    year, or movie_id).
+ * 2. Create and Inline Update Flows: Validates inputs and submits POST /api/watchlist
+ *    in handleAdd to insert a movie (or handle duplicates), while startEdit and
+ *    saveEdit allow inline edits to title, year, and rating via PATCH /api/watchlist,
+ *    then call router.refresh().
+ * 3. Delete and Row Rendering: Removes entries via DELETE /api/watchlist?id=... in
+ *    handleDelete and renders each row with poster thumbnail or fallback icon,
+ *    formatted rating and added date, detail link or Custom badge, and edit/delete actions.
+ */
 "use client";
 
 import { Dispatch, FormEvent, SetStateAction, useMemo, useState } from "react";
@@ -291,7 +312,7 @@ export function WatchlistTable({
         onSubmit={handleAdd}
         className="flex flex-wrap items-end gap-3 rounded-2xl border border-white/10 bg-zinc-900/70 p-4"
       >
-        <div className="min-w-[200px] flex-1 space-y-1">
+        <div className="min-w-50 flex-1 space-y-1">
           <label
             htmlFor="watchlist-add-title"
             className="text-xs font-medium text-zinc-400"
@@ -465,7 +486,7 @@ export function WatchlistTable({
                 return (
                   <TableRow
                     key={item.id}
-                    className="border-white/5 hover:bg-white/[0.02]"
+                    className="border-white/5 hover:bg-white/2"
                   >
                     {/* Movie Poster + Title */}
                     <TableCell className="px-4 py-3 font-medium text-white">
@@ -487,7 +508,7 @@ export function WatchlistTable({
                             value={draftTitle}
                             onChange={(e) => setDraftTitle(e.target.value)}
                             aria-label="Edit movie title"
-                            className="h-8 min-w-[160px] border-white/20 bg-zinc-800 text-sm text-white"
+                            className="h-8 min-w-40 border-white/20 bg-zinc-800 text-sm text-white"
                           />
                         ) : isCustomId ? (
                           <span className="truncate">{item.movie_title}</span>
@@ -514,7 +535,7 @@ export function WatchlistTable({
                           className="h-8 w-24 border-white/20 bg-zinc-800 text-sm text-white"
                         />
                       ) : (
-                        (item.release_year || "TBA")
+                        item.release_year || "TBA"
                       )}
                     </TableCell>
 

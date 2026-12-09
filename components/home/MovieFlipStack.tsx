@@ -1,5 +1,29 @@
 "use client";
 
+/**
+ * Author: Marc Millare
+ * Date: last edited Dec. 8, 2026
+ *
+ * Description:
+ * Renders an interactive stacked deck of the top 5 trending movies.
+ * Clicking on the card stack cycles the front card to the back with a GSAP Flip
+ * transition and updates the featured movie summary.
+ *
+ * 1. Deck State and Cycling: Initializes deck with up to 5 movies from movies
+ *    (keeping the front-most card at the end of the array). Clicking the stack
+ *    runs cycleDeck(), rotating the last item to index 0 so the next card
+ *    steps forward.
+ * 2. Layered Stack Positioning: Maps each card's index in deck to diagonal
+ *    offset and stacking classes in STACK_POSITION_CLASSES (left-20 top-0 z-10
+ *    down to left-0 top-20 z-50), creating a stacked effect using tailwind.
+ * 3. GSAP Flip Transition: Snapshots all [data-flip-card] bounds via
+ *    Flip.getState() right before rotating deck, then animates card movement
+ *    and enter/leave transitions in useLayoutEffect with Flip.from().
+ *
+ * Source:https://codepen.io/GreenSock/pen/Yzdzxem
+ */
+"use client";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,12 +38,12 @@ interface MovieFlipStackProps {
   movies: TmdbMovie[];
 }
 
-const STACK_OFFSETS = [
-  { left: 80, top: -80, zIndex: 10 },
-  { left: 60, top: -60, zIndex: 20 },
-  { left: 40, top: -40, zIndex: 30 },
-  { left: 20, top: -20, zIndex: 40 },
-  { left: 0, top: 0, zIndex: 50 },
+const STACK_POSITION_CLASSES = [
+  "left-20 top-0 z-10",
+  "left-15 top-5 z-20",
+  "left-10 top-10 z-30",
+  "left-5 top-15 z-40",
+  "left-0 top-20 z-50",
 ] as const;
 
 export function MovieFlipStack({ movies }: MovieFlipStackProps) {
@@ -174,14 +198,17 @@ export function MovieFlipStack({ movies }: MovieFlipStackProps) {
                   cycleDeck();
                 }
               }}
-              className="relative h-107.5 w-65 cursor-pointer select-none sm:w-77.5"
-              style={{ perspective: "900px" }}
+              className="relative h-107.5 w-65 cursor-pointer perspective-[900px] select-none sm:w-77.5"
             >
               {deck.map((movie, index) => {
-                const pos =
-                  STACK_OFFSETS[
-                    Math.max(0, STACK_OFFSETS.length - deck.length + index)
-                  ] ?? STACK_OFFSETS[STACK_OFFSETS.length - 1];
+                const stackClass =
+                  STACK_POSITION_CLASSES[
+                    Math.max(
+                      0,
+                      STACK_POSITION_CLASSES.length - deck.length + index,
+                    )
+                  ] ??
+                  STACK_POSITION_CLASSES[STACK_POSITION_CLASSES.length - 1];
                 const isFront = index === deck.length - 1;
 
                 const cardPosterUrl =
@@ -192,12 +219,7 @@ export function MovieFlipStack({ movies }: MovieFlipStackProps) {
                   <div
                     key={movie.id}
                     data-flip-card
-                    style={{
-                      left: `${pos.left}px`,
-                      top: `${pos.top + 80}px`,
-                      zIndex: pos.zIndex,
-                    }}
-                    className="group absolute aspect-2/3 w-48.75 overflow-hidden rounded-2xl border border-white/20 bg-neutral-900 shadow-2xl sm:w-60"
+                    className={`group absolute aspect-2/3 w-48.75 overflow-hidden rounded-2xl border border-white/20 bg-neutral-900 shadow-2xl sm:w-60 ${stackClass}`}
                   >
                     {cardPosterUrl ? (
                       <Image
